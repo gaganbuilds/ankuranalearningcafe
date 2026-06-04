@@ -1,0 +1,27 @@
+.graphicContainer {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100vh;
+  z-index: 10;
+  pointer-events: none; /* Let clicks pass through */
+}
+
+.svgTree {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stemPath {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+}
+
+.leaf, .fruit {
+  transform: scale(0);
+  opacity: 0;
+  transform-origin: center;
+}

@@ -1,142 +1,320 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
+.main {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  /* background is handled by Ecosystem */
+}
 
-  --text-primary: #000;
-  --text-secondary: #666;
+.contentLayer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  pointer-events: none; /* Allows clicks to pass through to the layer below if needed, but we want buttons clickable */
+}
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
+.section {
+  min-height: 100vh;
+  width: 100%;
   display: flex;
-  flex: 1;
+  align-items: center;
+  position: relative;
+  padding: 4rem 2rem;
+  pointer-events: none; /* Let scroll pass */
+}
+
+.content {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  pointer-events: auto; /* Re-enable clicks for content inside sections */
+}
+
+.rightAligned .content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.centerAligned .content {
+  text-align: center;
+  display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
 }
 
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
+/* SECTION 1 - HERO */
+#hero {
+  min-height: 100vh;
+  padding-top: 100px;
+}
+.heroTitle {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--accent-color);
   max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+  margin-bottom: 1rem;
 }
-
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
+.heroSubtitle {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: 2rem;
   color: var(--text-primary);
 }
+.heroText {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin-bottom: 3rem;
+}
+.buttonGroup {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.primaryBtn, .secondaryBtn {
+  padding: 1rem 2rem;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  font-family: var(--font-body);
+}
+.primaryBtn {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+}
+.primaryBtn:hover {
+  background: var(--accent-color);
+  color: var(--bg-color-dark);
+}
+.secondaryBtn {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.secondaryBtn:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
+/* SECTION 2 - CHALLENGE */
+.statNumber {
+  font-size: clamp(4rem, 10vw, 8rem);
+  color: var(--primary-color);
+  line-height: 1;
+}
+.statLabel {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+  margin-bottom: 2rem;
+  max-width: 500px;
+}
+.challengeText {
+  font-size: 1.2rem;
+  max-width: 500px;
   color: var(--text-secondary);
 }
 
-.intro a {
-  font-weight: 500;
+/* Common Section Styles */
+.sectionTitle {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: 3rem;
+  color: var(--accent-color);
+  text-align: center;
+}
+
+/* SECTION 3 - COMPARISON */
+.comparisonGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+.comparisonCard {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+  padding: 3rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.comparisonCard h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+}
+.accentText {
+  color: var(--accent-color) !important;
+}
+.comparisonCard ul {
+  list-style: none;
+}
+.comparisonCard li {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
   color: var(--text-primary);
-}
-
-.ctas {
   display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
-  justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
+}
+.comparisonCard li::before {
+  content: "•";
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  margin-right: 1rem;
+}
+
+/* SECTION 4 - PHILOSOPHY */
+.philosophyText {
+  font-size: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--text-secondary);
+  font-style: italic;
+  line-height: 1.8;
+}
+
+/* SECTION 5 - MINDSET */
+.cardGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+.skillCard {
+  background: rgba(26,54,38,0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 2rem 3rem;
+  border-radius: 30px;
   cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  transition: all 0.3s ease;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+/* SECTION 6 - STORIES */
+.storiesContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+.storyCard {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 12px;
+  border-left: 4px solid var(--accent-color);
+}
+.storyCard p {
+  font-size: 1.2rem;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+.storyCard span {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+/* SECTION 7 - IMPACT */
+.impactGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  text-align: center;
+}
+.impactStat h3 {
+  font-size: 3.5rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+  font-family: var(--font-heading);
+}
+.impactStat p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
+/* SECTION 8 - JOURNEY */
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: 4rem 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+}
+.timelineStep {
+  position: relative;
+  background: transparent;
+  padding: 1rem;
+  text-align: center;
+}
+.stepNumber {
+  font-size: 2rem;
+  color: var(--accent-color);
+  font-family: var(--font-heading);
+  margin-bottom: 1rem;
+}
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+/* SECTION 9 - THOUGHTS */
+.thoughtsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+}
+.articleCard {
+  cursor: pointer;
+}
+.articleImage {
+  width: 100%;
+  height: 200px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+.articleCard h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+.articleCard p {
+  color: var(--accent-color);
+  font-size: 0.9rem;
+}
+
+/* SECTION 10 - PARTNER */
+.partnerSection {
+  padding-bottom: 10rem;
+}
+.partnerText {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+
+@media (max-width: 1024px) {
+  .comparisonGrid {
+    gap: 2rem;
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+@media (max-width: 768px) {
+  .comparisonGrid, .impactGrid, .timeline {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    gap: 2rem;
   }
-
-  .intro {
-    gap: 16px;
+  .timeline::before {
+    display: none;
   }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+  .impactGrid {
+    grid-template-columns: 1fr 1fr;
   }
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .section {
+    padding: 3rem 1rem;
   }
 }
